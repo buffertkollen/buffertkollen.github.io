@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buffertkollen – hur länge klarar du dig utan lön?</title>
+<meta name="description" content="Gratis kalkyl: räkna ut hur många månader du klarar dig utan lön och när du når din buffert. Allt räknas i din webbläsare – inga kakor, dina siffror stannar hos dig.">
+<meta property="og:title" content="Buffertkollen – hur länge klarar du dig utan lön?">
+<meta property="og:description" content="Räkna ut din frihet i månader på 30 sekunder. Gratis och privat.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buffertkollen.github.io/">
+<meta property="og:image" content="https://buffertkollen.github.io/dela.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Buffertkollen – hur länge klarar du dig utan lön?">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://buffertkollen.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231F3A5F'/><path d='M9 22V10h12M9 16h9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+<style>
+  :root {
+    --bg: #F7F5F0; --yta: #FFFFFF; --text: #1B2430; --dampad: #5B6472; --linje: #E3DED4;
+    --accent: #1F3A5F; --accent-ljus: #E8EEF5; --gron: #3E7C4F; --gron-ljus: #E4F0E6; --gul: #FFF4D6;
+    --skugga: 0 1px 2px rgba(27,36,48,.06), 0 8px 24px rgba(27,36,48,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12161C; --yta: #1A2028; --text: #E8ECF1; --dampad: #9AA4B2; --linje: #2A323D;
+      --accent: #8FB3E0; --accent-ljus: #1E2A3A; --gron: #7CC48F; --gron-ljus: #1C2A21; --gul: #2A2618;
+      --skugga: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 8px 0 8px; letter-spacing: -0.02em; }
+  .ingress { color: var(--dampad); font-size: 18px; margin: 0 0 28px; }
+  .kort { background: var(--yta); border: 1px solid var(--linje); border-radius: 16px; padding: 24px; box-shadow: var(--skugga); margin-bottom: 20px; }
+  .falt { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .falt { grid-template-columns: 1fr; } }
+  label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .hjalp { display: block; font-weight: 400; color: var(--dampad); font-size: 13px; }
+  .inmatning { position: relative; }
+  input, select { width: 100%; font: inherit; font-size: 18px; padding: 10px 44px 10px 12px; border: 1px solid var(--linje); border-radius: 10px; background: var(--gul); color: var(--text); }
+  select { padding-right: 12px; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .enhet { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--dampad); pointer-events: none; }
+  details.avancerat { margin-top: 16px; }
+  details.avancerat summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+  .svar { text-align: center; padding: 8px 0 4px; }
+  .svar .etikett { color: var(--dampad); font-size: 15px; }
+  .svar .stort { font-size: clamp(48px, 12vw, 72px); font-weight: 800; color: var(--accent); line-height: 1.05; letter-spacing: -0.03em; }
+  .svar .stort small { font-size: .4em; font-weight: 700; letter-spacing: 0; }
+  .rader { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  @media (max-width: 560px) { .rader { grid-template-columns: 1fr; } }
+  .rad { background: var(--accent-ljus); border-radius: 12px; padding: 12px 14px; }
+  .rad b { display: block; font-size: 20px; }
+  .rad span { color: var(--dampad); font-size: 13px; }
+  .stapel { height: 10px; background: var(--linje); border-radius: 99px; overflow: hidden; margin-top: 18px; }
+  .stapel div { height: 100%; background: var(--gron); width: 0; transition: width .4s ease; }
+  .status { margin: 10px 0 0; text-align: center; color: var(--gron); font-weight: 600; min-height: 1.5em; }
+  svg.graf { width: 100%; height: auto; display: block; margin-top: 12px; }
+  .graf text { fill: var(--dampad); font-size: 13px; }
+  @media (max-width: 560px) { .graf text { font-size: 24px; } }
+  .cta { background: var(--accent); color: #fff; border: 0; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cta { color: #0E1620; } }
+  .cta h2 { margin: 0 0 6px; font-size: 22px; }
+  .cta ul { margin: 10px 0 18px; padding-left: 20px; }
+  .knapp { display: inline-block; background: #fff; color: #1F3A5F; font-weight: 700; padding: 12px 20px; border-radius: 10px; text-decoration: none; }
+  .knapp[aria-disabled="true"] { opacity: .7; cursor: default; }
+  .liten { font-size: 13px; color: var(--dampad); }
+  .cta .liten { color: inherit; opacity: .8; }
+  h2 { font-size: 22px; margin: 0 0 12px; }
+  details.faq { border-top: 1px solid var(--linje); padding: 12px 0; }
+  details.faq summary { cursor: pointer; font-weight: 600; }
+  .dela { text-align: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--linje); }
+  .dela button { font: inherit; font-weight: 700; color: var(--accent); background: transparent; border: 2px solid var(--accent); border-radius: 10px; padding: 10px 18px; cursor: pointer; }
+  .dela button:hover { background: var(--accent-ljus); }
+  #delastatus { display: block; min-height: 1.4em; margin-top: 6px; color: var(--gron); }
+  footer { color: var(--dampad); font-size: 13px; text-align: center; margin-top: 32px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="liten">Buffertkollen · gratis · privat</p>
+  <h1>Hur länge klarar du dig utan lön?</h1>
+  <p class="ingress">Räkna ut din frihet i månader – och när du har råd att säga nej. Tar 30 sekunder. Allt räknas i din webbläsare.</p>
+
+  <section class="kort" aria-labelledby="fyll">
+    <h2 id="fyll">Fyll i</h2>
+    <div class="falt">
+      <div>
+        <label for="sparat">Sparat i dag <span class="hjalp">Pengar du kan ta ut direkt</span></label>
+        <div class="inmatning"><input id="sparat" inputmode="numeric" autocomplete="off" value="50 000"><span class="enhet">kr</span></div>
+      </div>
+      <div>
+        <label for="utgifter">Utgifter per månad <span class="hjalp">Det du behöver för att leva en månad</span></label>
+        <div class="inmatning"><input id="utgifter" inputmode="numeric" autocomplete="off" value="21 500"><span class="enhet">kr</span></div>
+      </div>
+      <div>
+        <label for="spar">Sparar per månad <span class="hjalp">Det du för över till sparandet</span></label>
+        <div class="inmatning"><input id="spar" inputmode="numeric" autocomplete="off" value="5 000"><span class="enhet">kr</span></div>
+      </div>
+      <div>
+        <label for="mal">Ditt mål <span class="hjalp">Hur många månader av frihet vill du ha?</span></label>
+        <select id="mal">
+          <option value="3">3 månader</option>
+          <option value="6">6 månader</option>
+          <option value="12" selected>12 månader</option>
+          <option value="24">24 månader</option>
+          <option value="36">36 månader</option>
+        </select>
+      </div>
+    </div>
+    <details class="avancerat">
+      <summary>Räkna med avkastning (valfritt)</summary>
+      <div style="margin-top:12px;max-width:280px">
+        <label for="avk">Antagen avkastning per år <span class="hjalp">0 % = sparkonto utan ränta. Ett antagande, inget löfte.</span></label>
+        <div class="inmatning"><input id="avk" inputmode="decimal" autocomplete="off" value="0"><span class="enhet">%</span></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="kort" aria-live="polite" aria-labelledby="dittsvar">
+    <h2 id="dittsvar" class="liten" style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Ditt svar</h2>
+    <div class="svar">
+      <div class="etikett">Du klarar dig utan lön i</div>
+      <div class="stort" id="frihet">–</div>
+    </div>
+    <div class="stapel" role="progressbar" aria-label="Andel av målet" aria-valuemin="0" aria-valuemax="100"><div id="stapel"></div></div>
+    <p class="status" id="status"></p>
+    <div class="rader">
+      <div class="rad"><span>Ditt mål nås ungefär</span><b id="datum">–</b></div>
+      <div class="rad"><span>Målbelopp</span><b id="malbelopp">–</b></div>
+    </div>
+    <svg class="graf" id="graf" viewBox="0 0 640 220" role="img" aria-label="Månader av frihet de kommande 10 åren"></svg>
+    <p class="liten" style="text-align:center;margin:4px 0 0">Månader av frihet de kommande 10 åren. Streckad linje = ditt mål.</p>
+    <div class="dela">
+      <button type="button" id="delaknapp">Dela kalkylen</button>
+      <span class="liten" id="delastatus" role="status"></span>
+      <p class="liten" style="margin:6px 0 0">Bara länken delas – aldrig dina siffror.</p>
+    </div>
+  </section>
+
+  <section class="kort cta" aria-labelledby="mer">
+    <h2 id="mer">Vill du göra en riktig plan?</h2>
+    <p style="margin:0">Den här kalkylen svarar på en fråga. <b>Excel-mallen Buffertkollen</b> hjälper dig att faktiskt nå målet:</p>
+    <ul>
+      <li>Dina utgifter <b>rad för rad</b> – se var pengarna går</li>
+      <li><b>Vanlig mot snål budget</b> – hur länge räcker det om du drar ner?</li>
+      <li><b>20 års prognos</b> med graf och scenarier för avkastning</li>
+      <li>Följ upp varje månad – helt <b>offline</b>, din data stannar hos dig</li>
+      <li>Fungerar i Excel, Google Kalkylark och Numbers</li>
+    </ul>
+    <a class="knapp" id="kop" href="#" aria-disabled="true">Kommer snart – 49 kr</a>
+    <p class="liten" style="margin:10px 0 0">Engångsköp. Direkt nedladdning.</p>
+  </section>
+
+  <section class="kort" id="nyhetsbrev" hidden aria-labelledby="nb">
+    <h2 id="nb">Få nästa verktyg först</h2>
+    <p>Nästa kalkyl: <b>Kan jag säga upp mig?</b> Lämna din e-post så hör vi av oss när den är klar.</p>
+    <!-- Formulär läggs in när nyhetsbrevsutlösaren nås (strategi.md). -->
+  </section>
+
+  <section class="kort" aria-labelledby="fragor">
+    <h2 id="fragor">Vanliga frågor</h2>
+    <details class="faq"><summary>Hur räknar kalkylen?</summary>
+      <p><b>Frihet i dag</b> = sparat ÷ utgifter per månad. <b>Målbelopp</b> = utgifter × antal månader i ditt mål. <b>Tid till målet</b> räknas fram med ditt månadssparande, och med ränta-på-ränta om du har angett en avkastning.</p></details>
+    <details class="faq"><summary>Vad ska jag räkna in i utgifterna?</summary>
+      <p>Allt du behöver för att leva en vanlig månad: boende, mat, transport, försäkringar, lån och abonnemang. Vill du se hur långt pengarna räcker om du drar ner kan du prova med en lägre summa.</p></details>
+    <details class="faq"><summary>Hur stort mål ska jag välja?</summary>
+      <p>Det avgör du. Fundera på hur lång tid du skulle behöva för att hitta något nytt, eller för att i lugn och ro kunna säga nej till något du inte vill.</p></details>
+    <details class="faq"><summary>Sparas mina siffror någonstans?</summary>
+      <p>Nej. Allt räknas i din egen webbläsare, och siffrorna du skriver in skickas aldrig någonstans. Sidan använder inga kakor. Vi räknar bara antalet besök anonymt (GoatCounter, ingen persondata).</p></details>
+    <details class="faq"><summary>Är det här ekonomisk rådgivning?</summary>
+      <p>Nej. Kalkylen och svaren här är allmän information för att räkna på egna scenarier, inte personlig rådgivning. Avkastning är alltid ett antagande och aldrig ett löfte.</p></details>
+  </section>
+
+  <footer>Buffertkollen · Inga kakor · Anonym besöksräkning · Allmän information, inte rådgivning</footer>
+</main>
+
+<script src="kalkyl.js"></script>
+<script>
+  // Konfiguration som agenterna fyller i (betallänk när Stripe finns, nyhetsbrev när utlösaren nås).
+  var KONFIG = { betallank: "https://buy.stripe.com/4gM6oG68ifk70V5dq1cV200", nyhetsbrev: false };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var kr = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0 });
+  var dec = new Intl.NumberFormat("sv-SE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var manad = new Intl.DateTimeFormat("sv-SE", { month: "long", year: "numeric" });
+
+  function tal(id) {
+    var s = String($(id).value).replace(/\s/g, "").replace(",", ".").replace(/[^0-9.]/g, "");
+    var v = parseFloat(s);
+    return isFinite(v) && v >= 0 ? v : 0;
+  }
+  function snyggt(id) {
+    var v = tal(id);
+    if ($(id).value.trim() !== "") $(id).value = kr.format(v);
+  }
+
+  function rita(prognos, mal) {
+    var liten = window.matchMedia("(max-width: 560px)").matches;
+    var data = prognos.slice(0, 11), W = 640, H = liten ? 300 : 220, pl = liten ? 56 : 36, pr = 16, pt = 16, pb = liten ? 44 : 28;
+    $("graf").setAttribute("viewBox", "0 0 " + W + " " + H);
+    var max = Math.max(mal * 1.2, data[data.length - 1].frihet, 1);
+    var x = function (i) { return pl + i * (W - pl - pr) / 10; };
+    var y = function (v) { return pt + (H - pt - pb) * (1 - v / max); };
+    var s = "";
+    for (var g = 0; g <= 4; g++) {
+      var gv = max * g / 4;
+      s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(gv) + '" y2="' + y(gv) + '" stroke="var(--linje)"/>';
+      s += '<text x="' + (pl - 6) + '" y="' + (y(gv) + 4) + '" text-anchor="end">' + Math.round(gv) + '</text>';
+    }
+    data.forEach(function (d, i) { if (i % (liten ? 5 : 2) === 0) s += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="' + (i === 0 ? "start" : i === 10 ? "end" : "middle") + '">' + (i === 0 ? "I dag" : "År " + i) + '</text>'; });
+    s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(mal) + '" y2="' + y(mal) + '" stroke="var(--gron)" stroke-width="2" stroke-dasharray="6 5"/>';
+    s += '<polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" points="' +
+      data.map(function (d, i) { return x(i) + "," + y(d.frihet); }).join(" ") + '"/>';
+    $("graf").innerHTML = s;
+  }
+
+  function uppdatera() {
+    var mal = tal("mal") || 12;
+    var r = Frihet.berakna({ sparat: tal("sparat"), utgifter: tal("utgifter"), sparPerManad: tal("spar"),
+                             malManader: mal, avkastningAr: tal("avk") / 100 });
+    if (r.frihetManader === null) {
+      $("frihet").innerHTML = "–";
+      $("status").textContent = "Fyll i dina utgifter per månad för att se ditt svar.";
+      $("datum").textContent = "–"; $("malbelopp").textContent = "–"; $("stapel").style.width = "0";
+      $("graf").innerHTML = ""; return;
+    }
+    $("frihet").innerHTML = dec.format(r.frihetManader) + " <small>månader</small>";
+    $("malbelopp").textContent = kr.format(r.malbelopp) + " kr";
+    $("stapel").style.width = Math.round(r.andel * 100) + "%";
+    document.querySelector(".stapel").setAttribute("aria-valuenow", Math.round(r.andel * 100));
+    if (r.manaderKvar === 0) {
+      $("datum").textContent = "Redan nu!";
+      $("status").textContent = "Grattis! Du har nått ditt mål.";
+    } else if (r.manaderKvar === Infinity) {
+      $("datum").textContent = "–";
+      $("status").textContent = "Med 0 kr i månaden växer inte bufferten. Prova med ett sparbelopp.";
+    } else {
+      var d = new Date(); d.setMonth(d.getMonth() + Math.ceil(r.manaderKvar));
+      $("datum").textContent = manad.format(d);
+      $("status").textContent = Math.round(r.andel * 100) + " % av vägen. Varje månad du sparar köper mer frihet.";
+    }
+    rita(r.prognos, mal);
+  }
+
+  ["sparat", "utgifter", "spar", "avk"].forEach(function (id) {
+    $(id).addEventListener("input", uppdatera);
+    if (id !== "avk") $(id).addEventListener("blur", function () { snyggt(id); });
+  });
+  $("mal").addEventListener("change", uppdatera);
+
+  if (KONFIG.betallank) {
+    $("kop").href = KONFIG.betallank; $("kop").textContent = "Hämta mallen – 49 kr"; $("kop").removeAttribute("aria-disabled");
+  } else {
+    $("kop").addEventListener("click", function (e) { e.preventDefault(); });
+  }
+  if (KONFIG.nyhetsbrev) $("nyhetsbrev").hidden = false;
+
+  // Dela: bara länken (med ?ref=dela för mätning), aldrig användarens siffror.
+  var DELA = { title: "Buffertkollen", text: "Hur länge klarar du dig utan lön? Räkna ut din frihet i månader på 30 sekunder.",
+               url: "https://buffertkollen.github.io/?ref=dela" };
+  $("delaknapp").addEventListener("click", function () {
+    if (navigator.share) {
+      navigator.share(DELA).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(DELA.url).then(function () {
+        $("delastatus").textContent = "Länken är kopierad – klistra in den var du vill.";
+      }, function () { $("delastatus").textContent = DELA.url; });
+    } else {
+      $("delastatus").textContent = DELA.url;
+    }
+  });
+  uppdatera();
+</script>
+<!-- Anonym besöksräknare utan kakor (beslut B-20261205-2) -->
+<script data-goatcounter="https://frihetskalkylen.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

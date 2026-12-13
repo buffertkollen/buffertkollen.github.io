@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buffertkollen – om lönen försvann i morgon, hur länge klarar du dig?</title>
+<meta name="description" content="Gratis kalkyl: hur länge räcker pengarna om du blir av med jobbet? Räknar med uppsägningstid och a-kassa enligt reglerna från oktober 2025, och visar vad som förlänger tiden mest.">
+<meta property="og:title" content="Buffertkollen – hur länge klarar du dig utan lön?">
+<meta property="og:description" content="Räknar med uppsägningstid och a-kassa. Gratis, inga kakor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buffertkollen.github.io/">
+<meta property="og:image" content="https://buffertkollen.github.io/dela.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Buffertkollen – hur länge klarar du dig utan lön?">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://buffertkollen.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231F3A5F'/><path d='M9 22V10h12M9 16h9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+<style>
+  :root {
+    --bg: #F7F5F0; --yta: #FFFFFF; --text: #1B2430; --dampad: #5B6472; --linje: #E3DED4;
+    --accent: #1F3A5F; --accent-ljus: #E8EEF5; --gron: #3E7C4F; --gron-ljus: #E4F0E6; --gul: #FFF4D6;
+    --skugga: 0 1px 2px rgba(27,36,48,.06), 0 8px 24px rgba(27,36,48,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12161C; --yta: #1A2028; --text: #E8ECF1; --dampad: #9AA4B2; --linje: #2A323D;
+      --accent: #8FB3E0; --accent-ljus: #1E2A3A; --gron: #7CC48F; --gron-ljus: #1C2A21; --gul: #2A2618;
+      --skugga: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 8px 0 8px; letter-spacing: -0.02em; }
+  .ingress { color: var(--dampad); font-size: 18px; margin: 0 0 28px; }
+  .kort { background: var(--yta); border: 1px solid var(--linje); border-radius: 16px; padding: 24px; box-shadow: var(--skugga); margin-bottom: 20px; }
+  .falt { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .falt { grid-template-columns: 1fr; } }
+  label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .hjalp { display: block; font-weight: 400; color: var(--dampad); font-size: 13px; }
+  .inmatning { position: relative; }
+  input, select { width: 100%; font: inherit; font-size: 18px; padding: 10px 44px 10px 12px; border: 1px solid var(--linje); border-radius: 10px; background: var(--gul); color: var(--text); }
+  select { padding-right: 12px; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .enhet { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--dampad); pointer-events: none; }
+  details.avancerat { margin-top: 16px; }
+  details.avancerat summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+  .svar { text-align: center; padding: 8px 0 4px; }
+  .svar .etikett { color: var(--dampad); font-size: 15px; }
+  .svar .stort { font-size: clamp(48px, 12vw, 72px); font-weight: 800; color: var(--accent); line-height: 1.05; letter-spacing: -0.03em; }
+  .svar .stort small { font-size: .4em; font-weight: 700; letter-spacing: 0; }
+  .rader { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  @media (max-width: 560px) { .rader { grid-template-columns: 1fr; } }
+  .rad { background: var(--accent-ljus); border-radius: 12px; padding: 12px 14px; }
+  .rad b { display: block; font-size: 20px; }
+  .rad span { color: var(--dampad); font-size: 13px; }
+  .stapel { height: 10px; background: var(--linje); border-radius: 99px; overflow: hidden; margin-top: 18px; }
+  .stapel div { height: 100%; background: var(--gron); width: 0; transition: width .4s ease; }
+  .status { margin: 10px 0 0; text-align: center; color: var(--gron); font-weight: 600; min-height: 1.5em; }
+  svg.graf { width: 100%; height: auto; display: block; margin-top: 12px; }
+  .graf text { fill: var(--dampad); font-size: 13px; }
+  @media (max-width: 560px) { .graf text { font-size: 24px; } }
+  .cta { background: var(--accent); color: #fff; border: 0; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cta { color: #0E1620; } }
+  .cta h2 { margin: 0 0 6px; font-size: 22px; }
+  .cta ul { margin: 10px 0 18px; padding-left: 20px; }
+  .knapp { display: inline-block; background: #fff; color: #1F3A5F; font-weight: 700; padding: 12px 20px; border-radius: 10px; text-decoration: none; }
+  .knapp[aria-disabled="true"] { opacity: .7; cursor: default; }
+  .liten { font-size: 13px; color: var(--dampad); }
+  .cta .liten { color: inherit; opacity: .8; }
+  h2 { font-size: 22px; margin: 0 0 12px; }
+  details.faq { border-top: 1px solid var(--linje); padding: 12px 0; }
+  details.faq summary { cursor: pointer; font-weight: 600; }
+  .dela { text-align: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--linje); }
+  .dela button { font: inherit; font-weight: 700; color: var(--accent); background: transparent; border: 2px solid var(--accent); border-radius: 10px; padding: 10px 18px; cursor: pointer; }
+  .dela button:hover { background: var(--accent-ljus); }
+  #delastatus { display: block; min-height: 1.4em; margin-top: 6px; color: var(--gron); }
+  footer { color: var(--dampad); font-size: 13px; text-align: center; margin-top: 32px; }
+  .tidslinje { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 18px; }
+  .tl { display: inline-block; width: 18px; height: 18px; border-radius: 4px; }
+  .tl.lon { background: var(--accent); } .tl.akassa { background: var(--gron); } .tl.buffert { background: #D9A441; } .tl.slut { background: var(--linje); }
+  .tl-forklaring { flex-basis: 100%; font-size: 13px; color: var(--dampad); margin-top: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .tl-forklaring .tl { width: 12px; height: 12px; margin-left: 8px; }
+  ol.atgarder { list-style: none; padding: 0; margin: 12px 0 0; }
+  ol.atgarder li { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--linje); }
+  ol.atgarder li .liten { display: block; margin-top: 2px; }
+  .effekt { font-weight: 800; color: var(--gron); white-space: nowrap; font-size: 18px; }
+  .faq a, #om a { color: var(--accent); }
+  .liten-in { margin-top: 6px; max-width: 200px; }
+  .liten-in input { font-size: 16px; padding: 6px 64px 6px 10px; }
+  .antaganden { border-top: 1px solid var(--linje); padding-top: 10px; margin-top: 14px; }
+  .knapp-ram { background: transparent; color: var(--accent); border: 2px solid var(--accent); margin-right: 10px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="liten">Buffertkollen · gratis · inga kakor</p>
+  <h1>Om lönen försvann i morgon – hur länge klarar du dig?</h1>
+  <p class="ingress">Räknar med uppsägningstid och a-kassa enligt reglerna från 1 oktober 2025, och visar vad du kan göra för att få pengarna att räcka längre. Allt räknas i din webbläsare.</p>
+
+  <section class="kort" aria-labelledby="fyll">
+    <h2 id="fyll">Din situation</h2>
+    <div class="falt">
+      <div>
+        <label for="sparat">Sparat i dag<span class="hjalp">Pengar du kan ta ut inom några dagar</span></label>
+        <div class="inmatning"><input id="sparat" inputmode="numeric" autocomplete="off" value="80 000"><span class="enhet">kr</span></div>
+      </div>
+      <div>
+        <label for="utgifter">Utgifter per månad<span class="hjalp">Hyra, mat, lån, försäkringar, allt</span></label>
+        <div class="inmatning"><input id="utgifter" inputmode="numeric" autocomplete="off" value="21 500"><span class="enhet">kr</span></div>
+      </div>
+      <div>
+        <label for="lon">Lön före skatt per månad<span class="hjalp">Styr hur mycket a-kassan ger</span></label>
+        <div class="inmatning"><input id="lon" inputmode="numeric" autocomplete="off" value="35 000"><span class="enhet">kr</span></div>
+      </div>
+      <div>
+        <label for="upps">Uppsägningstid med lön<span class="hjalp">Står i anställningsavtalet</span></label>
+        <select id="upps"><option value="0">Ingen</option><option value="1" selected>1 månad</option><option value="2">2 månader</option><option value="3">3 månader</option><option value="4">4 månader</option><option value="6">6 månader</option></select>
+      </div>
+      <div>
+        <label for="medlem">A-kassa<span class="hjalp">Hur länge har du varit medlem?</span></label>
+        <select id="medlem"><option value="12" selected>Minst 12 månader</option><option value="6">6–11 månader</option><option value="0">Under 6 månader</option><option value="ingen">Inte medlem</option></select>
+      </div>
+      <div>
+        <label for="hur">Hur slutar jobbet?<span class="hjalp">Egen uppsägning ger avstängning från a-kassan</span></label>
+        <select id="hur"><option value="uppsagd" selected>Jag blir uppsagd</option><option value="egen">Jag säger upp mig själv</option></select>
+      </div>
+    </div>
+    <details class="avancerat">
+      <summary>Fler inställningar</summary>
+      <div class="falt" style="margin-top:12px">
+        <div>
+          <label for="dagar">Antal dagar med a-kassa<span class="hjalp">Beror på hur många månader du jobbat det senaste året</span></label>
+          <select id="dagar"><option value="300" selected>300 dagar (jobbat minst 11 mån)</option><option value="200">200 dagar (8–10 mån)</option><option value="100">100 dagar (4–7 mån)</option><option value="66">66 dagar (alternativregeln)</option></select>
+        </div>
+        <div>
+          <label for="skatt">Ungefärlig skatt på a-kassan<span class="hjalp">Ofta runt 30 %, beror på kommun</span></label>
+          <div class="inmatning"><input id="skatt" inputmode="decimal" autocomplete="off" value="30"><span class="enhet">%</span></div>
+        </div>
+        <div>
+          <label for="fors">Inkomstförsäkring per månad<span class="hjalp">Efter skatt, ofta via facket. Skriv 0 om du inte har någon</span></label>
+          <div class="inmatning"><input id="fors" inputmode="numeric" autocomplete="off" value="0"><span class="enhet">kr</span></div>
+        </div>
+        <div>
+          <label for="forsman">Inkomstförsäkring, antal månader</label>
+          <div class="inmatning"><input id="forsman" inputmode="numeric" autocomplete="off" value="0"><span class="enhet">mån</span></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="kort" aria-live="polite" aria-labelledby="dittsvar">
+    <h2 id="dittsvar" class="liten" style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Ditt svar</h2>
+    <div class="svar">
+      <div class="etikett">Pengarna räcker ungefär</div>
+      <div class="stort" id="manader">–</div>
+    </div>
+    <p class="status" id="status"></p>
+    <div class="rader">
+      <div class="rad"><span>Bufferten ensam räcker</span><b id="ensam">–</b></div>
+      <div class="rad"><span>A-kassa efter skatt, dag 1–100 / 101–200 / 201–300</span><b id="akassa">–</b></div>
+      <div class="rad"><span>Lön under uppsägningstiden</span><b id="lonman">–</b></div>
+      <div class="rad"><span>Pengarna tar slut ungefär</span><b id="datum">–</b></div>
+    </div>
+    <div class="tidslinje" id="tidslinje" aria-hidden="true"></div>
+    <p class="liten" id="forklaring"></p>
+    <p class="liten antaganden"><b>Antaganden:</b> lönen under uppsägningstiden täcker utgifterna precis. Skatten på a-kassan är din egen siffra (30 % är ett antagande). 22 ersättningsdagar per månad. Två karensdagar utan ersättning. Ingen ränta och oförändrade utgifter.</p>
+    <div class="dela">
+      <button type="button" id="delaknapp">Dela kalkylen</button>
+      <span class="liten" id="delastatus" role="status"></span>
+    </div>
+  </section>
+
+  <section class="kort" aria-labelledby="langre">
+    <h2 id="langre">Vad förlänger tiden?</h2>
+    <p class="liten" style="margin-top:-6px">Skriv in belopp som är realistiska för dig. Effekten räknas på dina siffror ovan.</p>
+    <ol class="atgarder">
+      <li id="rad-akassa" hidden><div><b>Gå med i en a-kassa nu</b><span class="liten">Full ersättning först efter 12 månaders medlemskap.</span></div><span class="effekt" id="e-akassa">–</span></li>
+      <li><div><b>Sälja saker</b><span class="liten">Engångsbelopp</span><div class="inmatning liten-in"><input id="b-salj" inputmode="numeric" autocomplete="off" value="10 000"><span class="enhet">kr</span></div></div><span class="effekt" id="e-salj">–</span></li>
+      <li><div><b>Sänka utgifterna</b><span class="liten">Per månad, till exempel abonnemang eller bil</span><div class="inmatning liten-in"><input id="b-sank" inputmode="numeric" autocomplete="off" value="2 000"><span class="enhet">kr/mån</span></div></div><span class="effekt" id="e-sank">–</span></li>
+      <li><div><b>Hyra ut något</b><span class="liten">Per månad. Andrahandsuthyrning kräver ofta tillstånd</span><div class="inmatning liten-in"><input id="b-hyr" inputmode="numeric" autocomplete="off" value="0"><span class="enhet">kr/mån</span></div></div><span class="effekt" id="e-hyr">–</span></li>
+      <li><div><b>Jobba extra när a-kassan tagit slut</b><span class="liten">Per månad efter skatt. Räknas inte medan du har a-kassa, eftersom arbete minskar ersättningen</span><div class="inmatning liten-in"><input id="b-extra" inputmode="numeric" autocomplete="off" value="5 000"><span class="enhet">kr/mån</span></div></div><span class="effekt" id="e-extra">–</span></li>
+    </ol>
+  </section>
+
+
+  <section class="kort" id="nyhetsbrev" hidden aria-labelledby="nb">
+    <h2 id="nb">Få nästa verktyg först</h2>
+  </section>
+
+  <section class="kort" aria-labelledby="fragor">
+    <h2 id="fragor">Så räknar vi</h2>
+    <details class="faq"><summary>Hur räknas a-kassan?</summary>
+      <p>Enligt reglerna från 1 oktober 2025: 80 % av lönen de första 100 dagarna, 70 % dag 101–200 och 65 % dag 201–300, för den som varit medlem i minst 12 månader. Kortare medlemskap ger 60 eller 50 % i början. Högst 34 000 kr i månaden räknas, alltså högst 27 200 kr före skatt. En månad räknas som 22 ersättningsdagar. De två första dagarna är karensdagar utan ersättning. Har du tjänat under 11 000 kr i månaden räknar kalkylen inte med någon a-kassa. Skatten är ett antagande som du kan ändra under Fler inställningar.</p>
+      <p class="liten">Källor (kontrollerade 13 december 2026): <a href="https://www.unionensakassa.se/om-du-blir-arbetslos/sa-mycket-ersattning-kan-du-fa/">Unionens a-kassa</a>, <a href="https://stsakassa.se/ersattning-fran-kassa/regler-och-villkor/ersattningsvillkor">STs a-kassa</a>, <a href="https://www.sverigesakassor.se/sv/sok-ersattning/villkor-for-ersattning">Sveriges a-kassor</a>. Din egen a-kassa vet exakt vad du får.</p>
+    </details>
+    <details class="faq"><summary>Vad händer om jag säger upp mig själv?</summary>
+      <p>Utan giltiga skäl blir du avstängd från a-kassan i 45 ersättningsdagar, ungefär två månader. Avstängningsdagarna räknas av från dina ersättningsdagar, så du får också färre dagar totalt. Ett avgångsavtal räknas som regel som egen uppsägning. Giltiga skäl kan till exempel vara utebliven lön, eller hälsoskäl med läkarintyg från tiden innan du slutade. Kontrollera om din inkomstförsäkring gäller. Kalkylen räknar med att den inte gör det. Fråga facket eller din a-kassa innan du säger upp dig eller skriver på något.</p>
+    </details>
+    <details class="faq"><summary>Vad räknas inte med?</summary>
+      <p>Skatt på sparande, ränta, att utgifter ändras över tid, avgångsvederlag och regeländringar. Arbete vid sidan av påverkar a-kassan. Kalkylen ger en uppskattning, inget exakt besked.</p>
+    </details>
+    <details class="faq"><summary>Sparas mina siffror någonstans?</summary>
+      <p>Nej. Allt räknas i din egen webbläsare och siffrorna skickas aldrig någonstans. Sidan använder inga kakor. Vi räknar bara antalet besök anonymt (GoatCounter, ingen persondata).</p>
+    </details>
+    <details class="faq"><summary>Är det här ekonomisk rådgivning?</summary>
+      <p>Nej. Det är allmän information för att räkna på egna scenarier, inte personlig rådgivning.</p>
+    </details>
+  </section>
+  <section class="kort" aria-labelledby="mer">
+    <h2 id="mer">Vill du ha kalkylen som Excel-fil?</h2>
+    <p>Då får du den för 49 kr. Spara den, fyll i dina utgifter rad för rad och räkna om när något ändras. Fungerar i Excel, Numbers och Google Kalkylark.</p>
+    <a class="knapp knapp-ram" id="kop" href="#" aria-disabled="true">Testversion – inte till salu än</a>
+    <span class="liten">Engångsköp via Stripe, direkt nedladdning.</span>
+  </section>
+
+  <section class="kort" aria-labelledby="om">
+    <h2 id="om">Om sidan</h2>
+    <p class="liten">Byggd av en privatperson i Sverige med hjälp av AI-verktyg. <a href="https://github.com/buffertkollen/buffertkollen.github.io">Öppen källkod</a> · <a href="https://github.com/buffertkollen/buffertkollen.github.io/issues">Rapportera fel</a></p>
+  </section>
+  <footer>Buffertkollen · Inga kakor · Anonym besöksräkning · Allmän information, inte rådgivning</footer>
+</main>
+
+<script src="kalkyl.js"></script>
+<script>
+  var KONFIG = { betallank: "", nyhetsbrev: false };
+  var $ = function (id) { return document.getElementById(id); };
+  var kr = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0 });
+  var dec = new Intl.NumberFormat("sv-SE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var manad = new Intl.DateTimeFormat("sv-SE", { month: "long", year: "numeric" });
+  var BELOPP = ["sparat", "utgifter", "lon", "fors", "forsman", "skatt", "b-salj", "b-sank", "b-hyr", "b-extra"];
+
+  function tal(id) {
+    var s = String($(id).value).replace(/\s/g, "").replace(",", ".").replace(/[^0-9.]/g, "");
+    var v = parseFloat(s);
+    return isFinite(v) && v >= 0 ? v : 0;
+  }
+  function snyggt(id) { if ($(id).value.trim() !== "") $(id).value = kr.format(tal(id)); }
+  function man(x) {
+    if (x >= 60) return "60+ månader";
+    if (x < 1) return Math.round(x * 30) + " dagar";
+    return dec.format(x) + " månader";
+  }
+  function belopp() { return { salj: tal("b-salj"), sank: tal("b-sank"), hyr: tal("b-hyr"), extra: tal("b-extra") }; }
+  function effekt(x) {
+    if (x < 0.01) return "±0";
+    if (x < 0.25) return "+" + Math.round(x * 30) + " dagar";
+    return "+" + dec.format(x) + " mån";
+  }
+
+  function indata() {
+    return { sparat: tal("sparat"), utgifter: tal("utgifter"), lon: tal("lon"),
+             uppsagningstid: Number($("upps").value), medlemskap: $("medlem").value,
+             egenUppsagning: $("hur").value === "egen", ersattningsdagar: Number($("dagar").value),
+             skatt: tal("skatt") / 100, forsakringPerManad: tal("fors"), forsakringManader: tal("forsman") };
+  }
+
+  function tidslinje(r) {
+    var n = Math.min(24, Math.max(6, Math.ceil(r.manader) + 1)), s = "";
+    for (var i = 0; i < n; i++) {
+      var d = r.manad[i], fore = i === 0 ? 1 : r.manad[i - 1].saldo, typ = d.lon ? "lon" : fore < 0 ? "slut" : (d.akassa + d.forsakring) > 0 ? "akassa" : "buffert";
+      s += '<span class="tl ' + typ + '" title="Månad ' + d.m + '"></span>';
+    }
+    $("tidslinje").innerHTML = s + '<div class="tl-forklaring"><span class="tl lon"></span>Lön <span class="tl akassa"></span>A-kassa + buffert <span class="tl buffert"></span>Bara buffert <span class="tl slut"></span>Slut</div>';
+  }
+
+  function uppdatera() {
+    var inp = indata(), r = Frihet.kris(inp);
+    if (r.manader === null) {
+      $("manader").innerHTML = "–"; $("status").textContent = "Fyll i dina utgifter per månad för att se ditt svar.";
+      ["ensam", "akassa", "lonman", "datum"].forEach(function (id) { $(id).textContent = "–"; });
+      $("tidslinje").innerHTML = ""; $("forklaring").textContent = "";
+      ["akassa", "salj", "sank", "hyr", "extra"].forEach(function (id) { $("e-" + id).textContent = "–"; }); return;
+    }
+    $("manader").innerHTML = r.manader >= 60 ? "60+ <small>månader</small>" : dec.format(r.manader) + " <small>månader</small>";
+    $("ensam").textContent = man(r.bufferEnsam);
+    $("akassa").textContent = inp.medlemskap === "ingen" || r.underGolv ? "0 kr" : r.akassaPerioder.map(function (x) { return kr.format(x); }).join(" / ") + " kr";
+    $("lonman").textContent = inp.uppsagningstid + (inp.uppsagningstid === 1 ? " månad" : " månader");
+    if (r.manader >= 60) $("datum").textContent = "Inte inom 5 år";
+    else { var d = new Date(); d.setDate(d.getDate() + Math.round(r.manader * 30.4)); $("datum").textContent = manad.format(d); }
+
+    var lista = Frihet.atgarder(inp, belopp()), basta = lista.slice().sort(function (a, b) { return b.effekt - a.effekt; })[0];
+    var bar = r.bufferEnsam >= r.manader / 2 ? "Din buffert" : "A-kassan";
+    var st = r.underGolv ? "Med en lön under 11 000 kr ger a-kassan ingen ersättning i den här kalkylen." :
+      inp.medlemskap === "ingen" ? "Utan a-kassa betalar bufferten allt efter uppsägningstiden." :
+      (bar === "Din buffert" ? "Det mesta av tiden lever du på din buffert." : "Det mesta av tiden lever du på a-kassan.") + " Utan a-kassa räcker bufferten " + man(r.bufferEnsam) + ".";
+    if (basta && basta.effekt > 0.05 && r.manader < 60) st += " Mest effekt för dig: " + basta.rubrik.toLowerCase() + ", " + effekt(basta.effekt) + ".";
+    $("status").textContent = st;
+
+    var fk = "";
+    if (inp.medlemskap === "ingen") fk = "";
+    else if (inp.egenUppsagning) fk = "Säger du upp dig själv får du ingen a-kassa de första ungefär två månaderna efter lönen. Med uppsägning från arbetsgivaren hade pengarna räckt " + man(Frihet.kris(Object.assign({}, inp, { egenUppsagning: false })).manader) + ".";
+    $("forklaring").textContent = fk;
+    tidslinje(r);
+
+    $("rad-akassa").hidden = inp.medlemskap !== "ingen";
+    lista.forEach(function (a) { $("e-" + a.id).textContent = r.manader >= 60 ? "–" : effekt(a.effekt); });
+  }
+
+  BELOPP.forEach(function (id) {
+    $(id).addEventListener("input", uppdatera);
+    if (id !== "skatt") $(id).addEventListener("blur", function () { snyggt(id); });
+  });
+  ["upps", "medlem", "hur", "dagar"].forEach(function (id) { $(id).addEventListener("change", uppdatera); });
+
+  if (KONFIG.betallank) { $("kop").href = KONFIG.betallank; $("kop").textContent = "Köp Excel-versionen"; $("kop").removeAttribute("aria-disabled"); }
+  else { $("kop").addEventListener("click", function (e) { e.preventDefault(); }); }
+  if (KONFIG.nyhetsbrev) $("nyhetsbrev").hidden = false;
+
+  var DELA = { title: "Buffertkollen", text: "Om lönen försvann i morgon – hur länge klarar du dig? Räknar med uppsägningstid och a-kassa.",
+               url: "https://buffertkollen.github.io/?ref=dela" };
+  $("delaknapp").addEventListener("click", function () {
+    if (navigator.share) navigator.share(DELA).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(DELA.url).then(function () { $("delastatus").textContent = "Länken är kopierad – klistra in den var du vill."; }, function () { $("delastatus").textContent = DELA.url; });
+    else $("delastatus").textContent = DELA.url;
+  });
+  uppdatera();
+</script>
+<!-- Anonym besöksräknare utan kakor (beslut B-20261205-2) -->
+<script data-goatcounter="https://frihetskalkylen.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
